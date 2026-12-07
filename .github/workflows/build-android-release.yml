@@ -1,0 +1,105 @@
+name: Build & Publish Android Release (v1.00)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish-android:
+    name: Build Signed Android APK & Publish v1.00
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Generate Android Release Keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore "$RUNNER_TEMP/release.jks" \
+            -storepass legionpulse100 \
+            -keypass legionpulse100 \
+            -alias legionpulse \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=Silent Hunter, O=Legion Pulse Hand Held Edition, C=US"
+
+      - name: Build Signed Release APK
+        env:
+          RELEASE_STORE_FILE: ${{ runner.temp }}/release.jks
+          RELEASE_STORE_PASSWORD: legionpulse100
+          RELEASE_KEY_ALIAS: legionpulse
+          RELEASE_KEY_PASSWORD: legionpulse100
+        run: gradle -p android assembleRelease --no-daemon
+
+      - name: Verify Signed APK & Generate SHA-256
+        run: |
+          APK_PATH="android/app/build/outputs/apk/release/app-release.apk"
+          test -f "$APK_PATH"
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
+          if [ -n "$APKSIGNER" ]; then
+            "$APKSIGNER" verify --print-certs "$APK_PATH"
+          fi
+          cp "$APK_PATH" "LegionPulse-HandHeld-v1.00-Android.apk"
+          sha256sum "LegionPulse-HandHeld-v1.00-Android.apk" > "LegionPulse-HandHeld-v1.00-Android-SHA256.txt"
+          cat "LegionPulse-HandHeld-v1.00-Android-SHA256.txt"
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: legion-pulse-handheld-android-v1.00
+          path: |
+            LegionPulse-HandHeld-v1.00-Android.apk
+            LegionPulse-HandHeld-v1.00-Android-SHA256.txt
+
+      - name: Publish GitHub Release v1.00
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          SHA_VAL=$(awk '{print $1}' LegionPulse-HandHeld-v1.00-Android-SHA256.txt)
+          cat <<EOF > release_notes.md
+          ## Legion Pulse - Hand Held Edition v1.00 (Android Phones & Tablets)
+
+          **Designed by Silent Hunter • Powered by Google Antigravity**
+
+          Standalone native Kotlin & Jetpack Compose mobile diagnostic suite (completely separate from desktop Legion Pulse and not an HTML wrapper).
+
+          ### How to Install on Your Android Phone or Tablet
+          1. Download **\`LegionPulse-HandHeld-v1.00-Android.apk\`** below.
+          2. Tap the downloaded APK &rarr; allow installation from your browser/files &rarr; launch **Legion Pulse - Hand Held Edition**!
+
+          ### Included Modules (All 9 Tabs)
+          - **Tabs 1–8:** Device Showcase (Smartphone / Tablet / Foldable), Display Quality & 60–165Hz Audit, Android Security Patch & Battery Care, Live Hardware Sensors, Scan Delta History, Safe DIY Mobile Care, 5s CPU Stress Bench + Dead-Pixel + Multi-Touch + Haptics + Offline Stereo Audio Lab, Mobile Gamers Hub, and Device Special Capabilities Hub.
+          - **Tab 9 — 10-Vector Autonomous Security & Anti-Spy Sentinel (100% Read-Only Lock):** Self-Learning baseline & drift rules, Self-Patching 6-feed global threat intelligence, Self-Protecting SHA-256 Dual-Vault brain, 30+ RMM/stalkerware detector, Accessibility keylogger detector, Device Admin hijack audit, Off-Store sideloaded APK audit, 2FA notification listener audit, VPN/proxy MITM audit, and Safe Threat Demos.
+
+          **APK SHA-256:** \`$SHA_VAL\`
+          EOF
+
+          if gh release view v1.00 --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload v1.00 LegionPulse-HandHeld-v1.00-Android.apk LegionPulse-HandHeld-v1.00-Android-SHA256.txt --repo "${{ github.repository }}" --clobber
+            gh release edit v1.00 --repo "${{ github.repository }}" --notes-file release_notes.md
+          else
+            gh release create v1.00 LegionPulse-HandHeld-v1.00-Android.apk LegionPulse-HandHeld-v1.00-Android-SHA256.txt \
+              --repo "${{ github.repository }}" \
+              --target "${{ github.sha }}" \
+              --title "Legion Pulse - Hand Held Edition v1.00 (Android)" \
+              --notes-file release_notes.md \
+              --latest
+          fi
