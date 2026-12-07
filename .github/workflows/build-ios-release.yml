@@ -1,0 +1,108 @@
+name: Build & Publish iOS/iPadOS Release (v1.00)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'ios/**'
+      - '.github/workflows/build-ios-release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish-ios:
+    name: Build iPhone & iPad IPA + Xcode Project & Publish v1.00
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode Project
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Build Universal iPhone + iPad Release App
+        run: |
+          xcodebuild \
+            -project ios/LegionPulseHandHeld.xcodeproj \
+            -scheme LegionPulseHandHeld \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath ios/build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package IPA & Xcode Project ZIP
+        run: |
+          APP_PATH="ios/build/Build/Products/Release-iphoneos/LegionPulseHandHeld.app"
+          test -d "$APP_PATH"
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          zip -r -y "LegionPulse-HandHeld-v1.00-iOS-iPadOS-Unsigned.ipa" Payload
+          rm -rf Payload
+
+          zip -r "LegionPulse-HandHeld-v1.00-iOS-XcodeProject.zip" ios -x "ios/build/*" "ios/DerivedData/*"
+          shasum -a 256 "LegionPulse-HandHeld-v1.00-iOS-iPadOS-Unsigned.ipa" "LegionPulse-HandHeld-v1.00-iOS-XcodeProject.zip" > "LegionPulse-HandHeld-v1.00-iOS-SHA256.txt"
+          cat "LegionPulse-HandHeld-v1.00-iOS-SHA256.txt"
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: legion-pulse-handheld-ios-v1.00
+          path: |
+            LegionPulse-HandHeld-v1.00-iOS-iPadOS-Unsigned.ipa
+            LegionPulse-HandHeld-v1.00-iOS-XcodeProject.zip
+            LegionPulse-HandHeld-v1.00-iOS-SHA256.txt
+
+      - name: Upload iOS & iPadOS Assets to Release v1.00
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          IPA_SHA=$(awk 'NR==1{print $1}' LegionPulse-HandHeld-v1.00-iOS-SHA256.txt)
+          cat <<EOF > release_notes_combined.md
+          ## Legion Pulse - Hand Held Edition v1.00 (Android, iPhone & iPad)
+
+          **Designed by Silent Hunter • Powered by Google Antigravity**
+
+          100% standalone native mobile & tablet diagnostic and Read-Only Autonomous AI Security Sentinel application (completely separate from desktop Legion Pulse and not an HTML wrapper).
+
+          ### Downloads
+          1. **Android Phones & Tablets (`Android 8.0+`):** Download **\`LegionPulse-HandHeld-v1.00-Android.apk\`** and tap to install.
+          2. **iPhone & iPad (`iOS / iPadOS 16.0+`):** Download **\`LegionPulse-HandHeld-v1.00-iOS-iPadOS-Unsigned.ipa\`** and install via **AltStore**, **SideStore**, or **Sideloadly** (or download **\`LegionPulse-HandHeld-v1.00-iOS-XcodeProject.zip\`** to build directly in Xcode on Mac).
+
+          ### Native Capabilities Across Both Platforms (9 Tabs + Security AI)
+          - **Tabs 1–8:** Device Showcase, Display Quality & 60–165Hz / ProMotion Audit, OS Updates & Battery Care, Live Hardware Sensors, Scan Delta History, Safe Mobile DIY Care, 5s CPU Stress Bench + Dead-Pixel + Multi-Touch + Haptics + Offline Stereo Audio Lab, Mobile Gamers Hub, and Device Special Capabilities Hub.
+          - **Tab 9 — Read-Only Autonomous Security & Anti-Spy Sentinel:** Self-Learning baseline & drift rules, Self-Patching 6-feed global threat intelligence, Self-Protecting SHA-256 Dual-Vault brain + anti-debugger, Android 10-vector audit (RMM/stalkerware, Accessibility keyloggers, Device Admin, Sideloaded APKs, 2FA notifications), and iOS/iPadOS audit (Jailbreak/Frida paths, in-memory \`_dyld\` foreign dylib scanner, HTTP/PAC Proxy & VPN MITM).
+
+          **iOS IPA SHA-256:** \`$IPA_SHA\`
+          EOF
+
+          if gh release view v1.00 --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload v1.00 \
+              LegionPulse-HandHeld-v1.00-iOS-iPadOS-Unsigned.ipa \
+              LegionPulse-HandHeld-v1.00-iOS-XcodeProject.zip \
+              LegionPulse-HandHeld-v1.00-iOS-SHA256.txt \
+              --repo "${{ github.repository }}" --clobber
+            gh release edit v1.00 --repo "${{ github.repository }}" \
+              --title "Legion Pulse - Hand Held Edition v1.00 (Android, iPhone & iPad)" \
+              --notes-file release_notes_combined.md
+          else
+            gh release create v1.00 \
+              LegionPulse-HandHeld-v1.00-iOS-iPadOS-Unsigned.ipa \
+              LegionPulse-HandHeld-v1.00-iOS-XcodeProject.zip \
+              LegionPulse-HandHeld-v1.00-iOS-SHA256.txt \
+              --repo "${{ github.repository }}" \
+              --target "${{ github.sha }}" \
+              --title "Legion Pulse - Hand Held Edition v1.00 (iOS & iPadOS)" \
+              --notes-file release_notes_combined.md \
+              --latest
+          fi

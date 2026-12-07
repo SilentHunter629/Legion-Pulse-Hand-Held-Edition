@@ -2,36 +2,36 @@
 
 **Designed by Silent Hunter • Powered by Google Antigravity**
 
-A dedicated, 100% standalone **native phone & tablet** hardware diagnostic, performance, gaming, DIY care, and **Read-Only Autonomous AI Anti-Spy / Security Sentinel** application built strictly for handheld devices — completely separate from the desktop/web edition of Legion Pulse.
+A dedicated, 100% standalone **native phone & tablet** hardware diagnostic, performance, gaming, DIY care, and **Read-Only Autonomous AI Anti-Spy / Security Sentinel** application built strictly for **Android Phones, Android Tablets, iPhones, and iPads** — completely separate from the desktop/web edition of Legion Pulse.
 
 ---
 
-## Official Downloads (`v1.00` — Android Phase 1 Live)
+## Official Mobile Downloads (`v1.00`)
 
-Download the latest compiled `.apk` directly from the [**Releases Page**](https://github.com/SilentHunter629/Legion-Pulse-Hand-Held-Edition/releases/latest):
+Download the latest compiled mobile binaries directly from the [**Releases Page**](https://github.com/SilentHunter629/Legion-Pulse-Hand-Held-Edition/releases/latest):
 
-| Platform | Package | Status & How to Install |
+| Platform | Package | How to Install |
 | :--- | :--- | :--- |
 | **Android Phones & Tablets (Android 8.0+ / API 26+)** | **`LegionPulse-HandHeld-v1.00-Android.apk`** | **Live Now!** Tap the downloaded `.apk` on your phone/tablet &rarr; Allow install from browser/files &rarr; Open **Legion Pulse - Hand Held Edition**! |
-| **iPhone & iPad (iOS / iPadOS 16.0+)** | *Phase 2 (Next Release)* | Coming next after Android verification! |
+| **iPhone & iPad (iOS / iPadOS 16.0+)** | **`LegionPulse-HandHeld-v1.00-iOS-iPadOS-Unsigned.ipa`** | **Live Now!** Install via **AltStore**, **SideStore**, **Sideloadly**, or sign in Xcode (Apple requires personal/developer signing for non-App-Store iOS apps). |
+| **iPhone & iPad Xcode Project Bundle** | **`LegionPulse-HandHeld-v1.00-iOS-XcodeProject.zip`** | Unzip on Mac &rarr; open `LegionPulseHandHeld.xcodeproj` in Xcode &rarr; build/run directly on your iPhone or iPad! |
 
 ---
 
-## All 9 Mobile & Tablet Tabs (100% Native Kotlin + Jetpack Compose)
+## All 9 Mobile & Tablet Tabs (100% Native SwiftUI & Jetpack Compose)
 
-1. **Tab 1 — Overview & Device Showcase:** Real phone/tablet/foldable detection, SoC/RAM/Storage/Battery/Thermal health score, **Display Quality Scale** (`HD+` &rarr; `FHD+` &rarr; `1.5K` &rarr; `2K QHD+` &rarr; `4K`), **Refresh Rate (`60Hz`–`165Hz`)**, **Speaker Quality**, and **3-Tier Detail Depth** (*Essential Only • Normal • Advanced*).
-2. **Tab 2 — OS Updates, Security Patch & Battery Care:** Android Security Patch age, thermal throttling status, Battery voltage/temperature/health/cycle intelligence, and 1-tap official Android Settings shortcuts.
-3. **Tab 3 — Live Hardware & Sensor Scan:** Real-time native hardware, battery, thermal, storage, Wi-Fi/5G/VPN network, and physical sensor sweep (`Accelerometer`, `Gyroscope`, `Magnetometer`, `Barometer`, `Proximity`, `Light`, `Step Counter`).
-4. **Tab 4 — Scan History & Delta Compare:** Persisted local snapshot history with side-by-side `+/-` health, battery, storage, and temperature comparisons.
-5. **Tab 5 — Phone & Tablet DIY Care & Maintenance:** Model-tailored care guides for Li-Ion battery longevity, USB-C port cleaning, speaker/mic mesh care, and safe hardware maintenance.
-6. **Tab 6 — Stress, Display, Multi-Touch, Haptics & Audio Lab:** Native multi-core CPU prime stress bench, **Full-Screen Dead-Pixel & Color Uniformity Tester**, **Multi-Touch Digitizer & Haptic Motor Tester**, and **Offline Native Stereo Speaker L/R/Bass/Chime Audio Generator**.
-7. **Tab 7 — Mobile & Handheld Gamers Hub:** `60Hz` vs `90Hz` vs `120Hz` vs `144Hz` frame-latency breakdown and mobile/cloud/emulation readiness matrix (*CoD Mobile / Warzone / PUBG 120FPS, Genshin Impact / Wuthering Waves, Xbox Cloud / GeForce NOW / PS Remote Play, Retro Emulation*).
-8. **Tab 8 — Device Special Capabilities Hub:** Auto-detects **Samsung Flagship (DeX, S-Pen, Knox Vault)**, **Google Pixel (Tensor NPU, Titan M2)**, **Gaming Phones/Tablets (`ROG`, `RedMagic`, `Legion Y700`, `120Hz+`)**, and **Large-Screen Tablets / Foldables**.
-9. **Tab 9 — 10-Vector Autonomous Mobile Security & Anti-Spy Sentinel (100% Read-Only Host Lock):**
-   - **Self-Learning:** Multi-dimensional mobile baseline & drift detection (newly sideloaded APKs, new accessibility/device-admin hooks, new proxy rules).
-   - **Self-Patching:** Automatically syncs **6 live global threat feeds** (*Abuse.ch Feodo, Proofpoint EmergingThreats, IPsum L4+, URLhaus, OpenPhish, MISP SHA-256*) into a persistent local cache with Patch Generation tracking.
-   - **Self-Protecting:** Cryptographic SHA-256 dual-vault brain with automatic tamper self-healing, debugger detection, and automatic self-exclusion (never flags Legion Pulse itself).
-   - **10-Vector Deep Audit:** OS Security Patch & Root/Magisk/ADB check, **30+ Remote-Control/RMM & Stalkerware Scanner** (`AnyDesk`, `TeamViewer`, `QuickSupport`, `RustDesk`, `AirDroid`, `Splashtop`, `ScreenConnect`, etc.), **Accessibility Service Keylogger/Screen-Spy Detector**, **Device Admin Lock Hijack Detector**, **Off-Store Sideloaded APK Auditor**, **2FA/SMS Notification Listener Auditor**, **Dangerous Spy-Permission Combo Scanner**, **Active VPN/Proxy MITM Check**, and **Interactive Safe Threat Demos**.
+1. **Tab 1 — Overview & Device Showcase:** Real phone/tablet/foldable/iPad detection, SoC/Apple Silicon, RAM, Flash Storage, Battery health, **Display Quality Scale**, **Refresh Rate (`60Hz`–`165Hz` / 120Hz ProMotion)**, **Speaker Quality**, and **3-Tier Detail Depth** (*Essential Only • Normal • Advanced*).
+2. **Tab 2 — OS Updates, Security Patch & Battery Care:** Android Security Patch age / iOS build status, thermal throttling status, Battery voltage/temperature/health/cycle intelligence, and 1-tap official Settings shortcuts.
+3. **Tab 3 — Live Hardware & Sensor Scan:** Real-time native hardware, battery, thermal, storage, Wi-Fi/5G/VPN network, and physical sensor sweep (`Accelerometer`, `Gyroscope`, `Magnetometer`, `Barometer`, `Step Counter`).
+4. **Tab 4 — Scan History & Delta Compare:** Persisted snapshot history with side-by-side health, battery, storage, and temperature comparisons.
+5. **Tab 5 — Phone & Tablet DIY Care & Maintenance:** Safe Li-Ion battery longevity, USB-C/Lightning port cleaning, and speaker/mic mesh care.
+6. **Tab 6 — Stress, Display, Touch, Haptics & Audio Lab:** Native multi-core CPU prime stress bench, **Full-Screen Dead-Pixel & Color Uniformity Tester**, **Multi-Touch Digitizer & Haptic Motor Tester**, and **Offline Native Stereo Speaker L/R/Bass/Chime Audio Generator**.
+7. **Tab 7 — Mobile & Handheld Gamers Hub:** `60Hz` vs `90Hz` vs `120Hz` ProMotion vs `144Hz` frame-latency breakdown and mobile/cloud/emulation readiness checks.
+8. **Tab 8 — Device Special Capabilities Hub:** Auto-detects **Samsung Flagships (DeX, S-Pen, Knox)**, **Google Pixel (Tensor, Titan M2)**, **Gaming Phones/Tablets (`120Hz+`)**, and **Apple iPhone / iPad Pro & Air (ProMotion, Stage Manager, Apple Pencil)**.
+9. **Tab 9 — Autonomous Mobile Security & Anti-Spy Sentinel (100% Read-Only Host Lock):**
+   - **Self-Learning, Self-Patching (6 live global threat feeds: Feodo, EmergingThreats, IPsum L4+, URLhaus, OpenPhish, MISP SHA-256), and Self-Protecting (SHA-256 dual-vault auto-healing, anti-debugger, and automatic self-exclusion).**
+   - **Android 10-Vector Audit:** Security Patch/Root/ADB, 30+ RMM/stalkerware scanner, Accessibility keylogger detector, Device Admin lock hijack audit, Off-Store sideloaded APK audit, 2FA Notification Listener audit, spy-permission combo check, VPN/Proxy MITM audit, and Safe Threat Demos.
+   - **iOS / iPadOS Deep Audit:** Jailbreak / Cydia / Sileo / Frida path audit, **In-Memory Foreign Dylib Injection Shield (`_dyld_image_count`)**, HTTP Proxy / PAC / VPN MITM audit, anti-debugger check, Apple Safety Check advisory, and Safe Threat Demos.
 - **Plus:** Built-in offline **Silent Hunter Mobile** chat assistant & 1-tap Shareable Full-Health Diagnostic Report export!
 
 ---
